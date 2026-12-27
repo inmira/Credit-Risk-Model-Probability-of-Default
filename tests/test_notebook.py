@@ -267,6 +267,15 @@ def test_split_is_stratified_without_overlap(trained):
     assert trained["y_train"].mean() == pytest.approx(trained["y_val"].mean(), abs=0.01)
 
 
+def test_cross_validation_keeps_validation_set(trained):
+    """Кросс-валидация не должна подменять X_val и y_val: по ним считается KS."""
+    ns = dict(trained)
+    run_cell("from sklearn.model_selection import StratifiedKFold", ns)
+    assert len(ns["auc_scores"]) == 5
+    assert ns["y_val"] is trained["y_val"]
+    assert ns["X_val"] is trained["X_val"]
+
+
 def test_model_finds_signal(trained):
     # 0.5 — случайное угадывание. Это не качество на настоящих данных (там ≈ 0.81)
     assert roc_auc_score(trained["y_val"], trained["pred_lgb"]) > 0.65

@@ -47,13 +47,20 @@ Target variable:
 - Better performance  
 
 ## Evaluation Metrics
-- ROC-AUC ≈ 0.81  
-- KS Statistic ≈ 0.48  
+Validation set results:
+
+| Model | ROC-AUC | KS |
+|---|---|---|
+| Logistic Regression | 0.65 | – |
+| LightGBM | 0.80 | 0.48 |
+| Calibrated LightGBM (final) | 0.81 | 0.51 |
+
 - Cross-validation used for stability  
 
 ## Calibration
 - Calibration curve used to evaluate probability quality  
 - Model shows good overall calibration with minor deviations  
+- Final predictions come from the calibrated model (sigmoid, 5-fold)  
 
 ## Output
 Final predictions generated for test dataset:
